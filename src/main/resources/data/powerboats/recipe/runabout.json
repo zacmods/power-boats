@@ -1,0 +1,19 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"pattern": [
+		" G ",
+		"IFI",
+		"PBP"
+	],
+	"key": {
+		"G": "minecraft:glass_pane",
+		"I": "minecraft:iron_ingot",
+		"F": "minecraft:furnace",
+		"P": "#minecraft:planks",
+		"B": "#minecraft:boats"
+	},
+	"result": {
+		"id": "powerboats:runabout"
+	}
+}

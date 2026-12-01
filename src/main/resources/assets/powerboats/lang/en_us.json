@@ -1,0 +1,19 @@
+{
+	"itemGroup.powerboats": "Powerboats",
+	"item.powerboats.runabout": "Runabout Speedboat",
+	"item.powerboats.hydroplane": "Racing Hydroplane",
+	"item.powerboats.jet_ski": "Jet Ski",
+	"item.powerboats.cargo_motorboat": "Cargo Motorboat",
+	"entity.powerboats.runabout": "Runabout Speedboat",
+	"entity.powerboats.hydroplane": "Racing Hydroplane",
+	"entity.powerboats.jet_ski": "Jet Ski",
+	"entity.powerboats.cargo_motorboat": "Cargo Motorboat",
+	"hud.powerboats.fuel": "Fuel",
+	"hud.powerboats.out_of_fuel": "Out of fuel! Right-click with coal, charcoal, wood, blaze rods or lava to refuel",
+	"message.powerboats.refueled": "Refueled: %s%%",
+	"message.powerboats.tank_full": "The tank is full",
+	"subtitles.powerboats.engine": "Boat engine runs",
+	"hud.powerboats.speed": "%s blocks/s",
+	"hud.powerboats.cruise": "CRUISE %s",
+	"key.powerboats.cruise": "Powerboat Cruise Control"
+}

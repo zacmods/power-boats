@@ -1,0 +1,18 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"pattern": [
+		"IGI",
+		"BRB",
+		"III"
+	],
+	"key": {
+		"G": "minecraft:glass_pane",
+		"I": "minecraft:iron_ingot",
+		"B": "minecraft:blaze_rod",
+		"R": "powerboats:runabout"
+	},
+	"result": {
+		"id": "powerboats:hydroplane"
+	}
+}

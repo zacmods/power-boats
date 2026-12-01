@@ -1,0 +1,19 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"pattern": [
+		"CPC",
+		"IFI",
+		"PBP"
+	],
+	"key": {
+		"C": "minecraft:chest",
+		"I": "minecraft:iron_ingot",
+		"F": "minecraft:furnace",
+		"P": "#minecraft:planks",
+		"B": "#minecraft:boats"
+	},
+	"result": {
+		"id": "powerboats:cargo_motorboat"
+	}
+}

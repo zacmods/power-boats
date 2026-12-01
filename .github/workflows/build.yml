@@ -1,0 +1,27 @@
+# Builds the mod every time you upload/push changes.
+# The finished .jar appears on the run's page under "Artifacts" as "powerboats-jar".
+name: build
+on: [push, pull_request, workflow_dispatch]
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: checkout repository
+        uses: actions/checkout@v6
+      - name: setup jdk
+        uses: actions/setup-java@v5
+        with:
+          java-version: '25'
+          distribution: 'microsoft'
+      - name: make gradle wrapper executable
+        run: chmod +x ./gradlew
+      - name: build
+        run: ./gradlew build --stacktrace
+      - name: upload the mod jar
+        uses: actions/upload-artifact@v7
+        with:
+          name: powerboats-jar
+          path: |
+            build/libs/*.jar
+            !build/libs/*-sources.jar

@@ -1,0 +1,27 @@
+{
+	"schemaVersion": 1,
+	"id": "powerboats",
+	"version": "${version}",
+	"name": "Powerboats",
+	"description": "Fuel-powered boats for Minecraft: a runabout speedboat, a racing hydroplane, a jet ski and a cargo motorboat.",
+	"authors": [
+		"Powerboats"
+	],
+	"license": "MIT",
+	"icon": "assets/powerboats/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.powerboats.PowerBoats"
+		],
+		"client": [
+			"com.powerboats.client.PowerBoatsClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

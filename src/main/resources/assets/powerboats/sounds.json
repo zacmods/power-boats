@@ -1,0 +1,11 @@
+{
+	"engine": {
+		"subtitle": "subtitles.powerboats.engine",
+		"sounds": [
+			{
+				"name": "powerboats:engine",
+				"attenuation_distance": 24
+			}
+		]
+	}
+}
