@@ -75,17 +75,21 @@ HYDROPLANE = [
 ]
 
 JET_SKI = [
-    B("bottom", -7, 2, -3, 14, 4, 6, S(GRAY, GRAY, pattern="grip")),
+    B("bottom", -10, 2, -3, 20, 4, 6, S(GRAY, GRAY, pattern="grip")),
     B("left", -10, -2, 3, 20, 8, 3, S(LIME, WHITE, stripe=(TEAL, 0.55, 0.75))),
     B("right", -10, -2, -6, 20, 8, 3, S(LIME, WHITE, stripe=(TEAL, 0.55, 0.75))),
-    B("back", -13, -2, -6, 3, 8, 12, S(LIME, WHITE, stripe=(TEAL, 0.55, 0.75))),
+    B("back", -14, -2, -6, 4, 8, 12, S(LIME, WHITE, stripe=(TEAL, 0.55, 0.75))),
     B("front", 10, -2, -6, 5, 8, 12, S(LIME, WHITE, stripe=(TEAL, 0.55, 0.75))),
     B("bow2", 15, -2, -4, 3, 6, 8, S(LIME, WHITE, stripe=(TEAL, 0.6, 0.85))),
     B("bow3", 18, -2, -2, 2, 3, 4, S(LIME, WHITE)),
     B("saddle", -7, -1, -2, 10, 3, 4, S(BLACK, BLACK, pattern="cushion")),
     B("console", 11, -4, -4, 4, 2, 8, S(LIME, LIME, stripe=(BLACK, 0.5, 1.0))),
     B("handlebar", 12, -5, -6, 1, 1, 12, S(BLACK, BLACK)),
-    B("nozzle", -15, 1, -2, 2, 2, 4, S(GRAY, GRAY, pattern="metal")),
+    B("nozzle", -16, 1, -2, 2, 2, 4, S(GRAY, GRAY, pattern="metal")),
+    # Low side sponsons at the waterline. They also cover the vanilla water mask, which
+    # would otherwise cut see-through holes in the water beside the hull.
+    B("sponson_left", -14, -1, 6, 28, 7, 2, S(TEAL, TEAL, stripe=(BLACK, 0.0, 0.15))),
+    B("sponson_right", -14, -1, -8, 28, 7, 2, S(TEAL, TEAL, stripe=(BLACK, 0.0, 0.15))),
 ]
 
 CARGO = [
