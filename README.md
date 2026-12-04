@@ -15,7 +15,7 @@ See [MODRINTH.md](MODRINTH.md) for the player-facing description (paste it into 
    Click **Commit changes**.
 3. Open the **Actions** tab. A run called **build** starts automatically and takes about 3–6 minutes.
 4. When it shows a green check, open the run and scroll to **Artifacts** → download **powerboats-jar**.
-   Unzip it: inside is `powerboats-1.1.1.jar`. That's the mod.
+   Unzip it: inside is `powerboats-1.1.2.jar`. That's the mod.
 
 If the Actions tab is empty, the `.github` folder didn't upload. Use **Add file → Create new file**, name it
 `.github/workflows/build.yml`, paste the contents of that file from this folder, and commit.

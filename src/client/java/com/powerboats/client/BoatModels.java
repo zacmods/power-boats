@@ -41,12 +41,12 @@ public final class BoatModels {
     public static LayerDefinition hydroplane() {
         MeshDefinition mesh = new MeshDefinition();
         PartDefinition root = mesh.getRoot();
-        root.addOrReplaceChild("left", CubeListBuilder.create().texOffs(0, 21).addBox(-16.0F, -2.0F, 5.0F, 40.0F, 8.0F, 4.0F), PartPose.ZERO);
-        root.addOrReplaceChild("right", CubeListBuilder.create().texOffs(88, 21).addBox(-16.0F, -2.0F, -9.0F, 40.0F, 8.0F, 4.0F), PartPose.ZERO);
+        root.addOrReplaceChild("left", CubeListBuilder.create().texOffs(0, 21).addBox(-16.0F, -3.0F, 5.0F, 40.0F, 9.0F, 4.0F), PartPose.ZERO);
+        root.addOrReplaceChild("right", CubeListBuilder.create().texOffs(88, 21).addBox(-16.0F, -3.0F, -9.0F, 40.0F, 9.0F, 4.0F), PartPose.ZERO);
         root.addOrReplaceChild("nose_left", CubeListBuilder.create().texOffs(240, 21).addBox(24.0F, -1.0F, 6.0F, 4.0F, 6.0F, 3.0F), PartPose.ZERO);
-        root.addOrReplaceChild("nose_right", CubeListBuilder.create().texOffs(0, 33).addBox(24.0F, -1.0F, -9.0F, 4.0F, 6.0F, 3.0F), PartPose.ZERO);
-        root.addOrReplaceChild("tip_left", CubeListBuilder.create().texOffs(14, 33).addBox(28.0F, 0.0F, 7.0F, 2.0F, 4.0F, 1.0F), PartPose.ZERO);
-        root.addOrReplaceChild("tip_right", CubeListBuilder.create().texOffs(20, 33).addBox(28.0F, 0.0F, -8.0F, 2.0F, 4.0F, 1.0F), PartPose.ZERO);
+        root.addOrReplaceChild("nose_right", CubeListBuilder.create().texOffs(0, 34).addBox(24.0F, -1.0F, -9.0F, 4.0F, 6.0F, 3.0F), PartPose.ZERO);
+        root.addOrReplaceChild("tip_left", CubeListBuilder.create().texOffs(14, 34).addBox(28.0F, 0.0F, 7.0F, 2.0F, 4.0F, 1.0F), PartPose.ZERO);
+        root.addOrReplaceChild("tip_right", CubeListBuilder.create().texOffs(20, 34).addBox(28.0F, 0.0F, -8.0F, 2.0F, 4.0F, 1.0F), PartPose.ZERO);
         root.addOrReplaceChild("bottom", CubeListBuilder.create().texOffs(132, 0).addBox(-5.0F, 2.0F, -5.0F, 15.0F, 4.0F, 10.0F), PartPose.ZERO);
         root.addOrReplaceChild("front", CubeListBuilder.create().texOffs(42, 0).addBox(10.0F, -3.0F, -5.0F, 14.0F, 9.0F, 10.0F), PartPose.ZERO);
         root.addOrReplaceChild("back", CubeListBuilder.create().texOffs(0, 0).addBox(-16.0F, -5.0F, -5.0F, 11.0F, 11.0F, 10.0F), PartPose.ZERO);
@@ -55,8 +55,8 @@ public final class BoatModels {
         root.addOrReplaceChild("wing", CubeListBuilder.create().texOffs(90, 0).addBox(-19.0F, -16.0F, -8.0F, 5.0F, 1.0F, 16.0F), PartPose.ZERO);
         root.addOrReplaceChild("nozzle", CubeListBuilder.create().texOffs(224, 21).addBox(-18.0F, 0.0F, -3.0F, 2.0F, 4.0F, 6.0F), PartPose.ZERO);
         root.addOrReplaceChild("windscreen", CubeListBuilder.create().texOffs(206, 21).addBox(11.0F, -6.0F, -4.0F, 1.0F, 3.0F, 8.0F), PartPose.ZERO);
-        root.addOrReplaceChild("pipe_left", CubeListBuilder.create().texOffs(26, 33).addBox(-14.0F, -6.0F, 3.0F, 8.0F, 1.0F, 1.0F), PartPose.ZERO);
-        root.addOrReplaceChild("pipe_right", CubeListBuilder.create().texOffs(44, 33).addBox(-14.0F, -6.0F, -4.0F, 8.0F, 1.0F, 1.0F), PartPose.ZERO);
+        root.addOrReplaceChild("pipe_left", CubeListBuilder.create().texOffs(26, 34).addBox(-14.0F, -6.0F, 3.0F, 8.0F, 1.0F, 1.0F), PartPose.ZERO);
+        root.addOrReplaceChild("pipe_right", CubeListBuilder.create().texOffs(44, 34).addBox(-14.0F, -6.0F, -4.0F, 8.0F, 1.0F, 1.0F), PartPose.ZERO);
         // Vanilla BoatModel animates these two parts; motorboats have no paddles.
         root.addOrReplaceChild("left_paddle", CubeListBuilder.create(), PartPose.ZERO);
         root.addOrReplaceChild("right_paddle", CubeListBuilder.create(), PartPose.ZERO);
@@ -66,19 +66,19 @@ public final class BoatModels {
     public static LayerDefinition jetSki() {
         MeshDefinition mesh = new MeshDefinition();
         PartDefinition root = mesh.getRoot();
-        root.addOrReplaceChild("bottom", CubeListBuilder.create().texOffs(0, 20).addBox(-10.0F, 2.0F, -3.0F, 20.0F, 4.0F, 6.0F), PartPose.ZERO);
-        root.addOrReplaceChild("left", CubeListBuilder.create().texOffs(114, 0).addBox(-10.0F, -2.0F, 3.0F, 20.0F, 8.0F, 3.0F), PartPose.ZERO);
-        root.addOrReplaceChild("right", CubeListBuilder.create().texOffs(160, 0).addBox(-10.0F, -2.0F, -6.0F, 20.0F, 8.0F, 3.0F), PartPose.ZERO);
-        root.addOrReplaceChild("back", CubeListBuilder.create().texOffs(0, 0).addBox(-14.0F, -2.0F, -6.0F, 4.0F, 8.0F, 12.0F), PartPose.ZERO);
-        root.addOrReplaceChild("front", CubeListBuilder.create().texOffs(32, 0).addBox(10.0F, -2.0F, -6.0F, 5.0F, 8.0F, 12.0F), PartPose.ZERO);
-        root.addOrReplaceChild("bow2", CubeListBuilder.create().texOffs(66, 0).addBox(15.0F, -2.0F, -4.0F, 3.0F, 6.0F, 8.0F), PartPose.ZERO);
-        root.addOrReplaceChild("bow3", CubeListBuilder.create().texOffs(196, 20).addBox(18.0F, -2.0F, -2.0F, 2.0F, 3.0F, 4.0F), PartPose.ZERO);
-        root.addOrReplaceChild("saddle", CubeListBuilder.create().texOffs(208, 20).addBox(-7.0F, -1.0F, -2.0F, 10.0F, 3.0F, 4.0F), PartPose.ZERO);
-        root.addOrReplaceChild("console", CubeListBuilder.create().texOffs(52, 20).addBox(11.0F, -4.0F, -4.0F, 4.0F, 2.0F, 8.0F), PartPose.ZERO);
-        root.addOrReplaceChild("handlebar", CubeListBuilder.create().texOffs(88, 0).addBox(12.0F, -5.0F, -6.0F, 1.0F, 1.0F, 12.0F), PartPose.ZERO);
-        root.addOrReplaceChild("nozzle", CubeListBuilder.create().texOffs(236, 20).addBox(-16.0F, 1.0F, -2.0F, 2.0F, 2.0F, 4.0F), PartPose.ZERO);
-        root.addOrReplaceChild("sponson_left", CubeListBuilder.create().texOffs(76, 20).addBox(-14.0F, -1.0F, 6.0F, 28.0F, 7.0F, 2.0F), PartPose.ZERO);
-        root.addOrReplaceChild("sponson_right", CubeListBuilder.create().texOffs(136, 20).addBox(-14.0F, -1.0F, -8.0F, 28.0F, 7.0F, 2.0F), PartPose.ZERO);
+        root.addOrReplaceChild("bottom", CubeListBuilder.create().texOffs(120, 21).addBox(-10.0F, 2.0F, -3.0F, 20.0F, 4.0F, 6.0F), PartPose.ZERO);
+        root.addOrReplaceChild("left", CubeListBuilder.create().texOffs(114, 0).addBox(-10.0F, -3.0F, 3.0F, 20.0F, 9.0F, 3.0F), PartPose.ZERO);
+        root.addOrReplaceChild("right", CubeListBuilder.create().texOffs(160, 0).addBox(-10.0F, -3.0F, -6.0F, 20.0F, 9.0F, 3.0F), PartPose.ZERO);
+        root.addOrReplaceChild("back", CubeListBuilder.create().texOffs(0, 0).addBox(-14.0F, -3.0F, -6.0F, 4.0F, 9.0F, 12.0F), PartPose.ZERO);
+        root.addOrReplaceChild("front", CubeListBuilder.create().texOffs(32, 0).addBox(10.0F, -3.0F, -6.0F, 5.0F, 9.0F, 12.0F), PartPose.ZERO);
+        root.addOrReplaceChild("bow2", CubeListBuilder.create().texOffs(66, 0).addBox(15.0F, -3.0F, -4.0F, 3.0F, 7.0F, 8.0F), PartPose.ZERO);
+        root.addOrReplaceChild("bow3", CubeListBuilder.create().texOffs(196, 21).addBox(18.0F, -3.0F, -2.0F, 2.0F, 4.0F, 4.0F), PartPose.ZERO);
+        root.addOrReplaceChild("saddle", CubeListBuilder.create().texOffs(208, 21).addBox(-7.0F, -1.0F, -2.0F, 10.0F, 3.0F, 4.0F), PartPose.ZERO);
+        root.addOrReplaceChild("console", CubeListBuilder.create().texOffs(172, 21).addBox(11.0F, -5.0F, -4.0F, 4.0F, 2.0F, 8.0F), PartPose.ZERO);
+        root.addOrReplaceChild("handlebar", CubeListBuilder.create().texOffs(88, 0).addBox(12.0F, -6.0F, -6.0F, 1.0F, 1.0F, 12.0F), PartPose.ZERO);
+        root.addOrReplaceChild("nozzle", CubeListBuilder.create().texOffs(236, 21).addBox(-16.0F, 1.0F, -2.0F, 2.0F, 2.0F, 4.0F), PartPose.ZERO);
+        root.addOrReplaceChild("sponson_left", CubeListBuilder.create().texOffs(0, 21).addBox(-14.0F, -3.0F, 6.0F, 28.0F, 9.0F, 2.0F), PartPose.ZERO);
+        root.addOrReplaceChild("sponson_right", CubeListBuilder.create().texOffs(60, 21).addBox(-14.0F, -3.0F, -8.0F, 28.0F, 9.0F, 2.0F), PartPose.ZERO);
         // Vanilla BoatModel animates these two parts; motorboats have no paddles.
         root.addOrReplaceChild("left_paddle", CubeListBuilder.create(), PartPose.ZERO);
         root.addOrReplaceChild("right_paddle", CubeListBuilder.create(), PartPose.ZERO);

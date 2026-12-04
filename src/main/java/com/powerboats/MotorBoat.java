@@ -10,6 +10,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.vehicle.boat.Boat;
 import net.minecraft.world.item.Item;
@@ -94,6 +95,11 @@ public class MotorBoat extends Boat implements PowerBoat {
 			return false; // mobs must not steal the only seat
 		}
 		return this.getPassengers().size() < this.spec.seats() && !this.isUnderWater();
+	}
+
+	@Override
+	public Vec3 getDismountLocationForPassenger(LivingEntity passenger) {
+		return this.engine.dismountLocation(passenger, super.getDismountLocationForPassenger(passenger));
 	}
 
 	@Override

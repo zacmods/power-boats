@@ -56,8 +56,8 @@ RUNABOUT = [
 ]
 
 HYDROPLANE = [
-    B("left", -16, -2, 5, 40, 8, 4, S(YELLOW, YELLOW, stripe=(BLACK, 0.12, 0.3))),
-    B("right", -16, -2, -9, 40, 8, 4, S(YELLOW, YELLOW, stripe=(BLACK, 0.12, 0.3))),
+    B("left", -16, -3, 5, 40, 9, 4, S(YELLOW, YELLOW, stripe=(BLACK, 0.12, 0.3))),
+    B("right", -16, -3, -9, 40, 9, 4, S(YELLOW, YELLOW, stripe=(BLACK, 0.12, 0.3))),
     B("nose_left", 24, -1, 6, 4, 6, 3, S(YELLOW, YELLOW, stripe=(BLACK, 0.0, 0.22))),
     B("nose_right", 24, -1, -9, 4, 6, 3, S(YELLOW, YELLOW, stripe=(BLACK, 0.0, 0.22))),
     B("tip_left", 28, 0, 7, 2, 4, 1, S(RED, RED)),
@@ -76,20 +76,20 @@ HYDROPLANE = [
 
 JET_SKI = [
     B("bottom", -10, 2, -3, 20, 4, 6, S(GRAY, GRAY, pattern="grip")),
-    B("left", -10, -2, 3, 20, 8, 3, S(LIME, WHITE, stripe=(TEAL, 0.55, 0.75))),
-    B("right", -10, -2, -6, 20, 8, 3, S(LIME, WHITE, stripe=(TEAL, 0.55, 0.75))),
-    B("back", -14, -2, -6, 4, 8, 12, S(LIME, WHITE, stripe=(TEAL, 0.55, 0.75))),
-    B("front", 10, -2, -6, 5, 8, 12, S(LIME, WHITE, stripe=(TEAL, 0.55, 0.75))),
-    B("bow2", 15, -2, -4, 3, 6, 8, S(LIME, WHITE, stripe=(TEAL, 0.6, 0.85))),
-    B("bow3", 18, -2, -2, 2, 3, 4, S(LIME, WHITE)),
+    B("left", -10, -3, 3, 20, 9, 3, S(LIME, WHITE, stripe=(TEAL, 0.55, 0.75))),
+    B("right", -10, -3, -6, 20, 9, 3, S(LIME, WHITE, stripe=(TEAL, 0.55, 0.75))),
+    B("back", -14, -3, -6, 4, 9, 12, S(LIME, WHITE, stripe=(TEAL, 0.55, 0.75))),
+    B("front", 10, -3, -6, 5, 9, 12, S(LIME, WHITE, stripe=(TEAL, 0.55, 0.75))),
+    B("bow2", 15, -3, -4, 3, 7, 8, S(LIME, WHITE, stripe=(TEAL, 0.6, 0.85))),
+    B("bow3", 18, -3, -2, 2, 4, 4, S(LIME, WHITE)),
     B("saddle", -7, -1, -2, 10, 3, 4, S(BLACK, BLACK, pattern="cushion")),
-    B("console", 11, -4, -4, 4, 2, 8, S(LIME, LIME, stripe=(BLACK, 0.5, 1.0))),
-    B("handlebar", 12, -5, -6, 1, 1, 12, S(BLACK, BLACK)),
+    B("console", 11, -5, -4, 4, 2, 8, S(LIME, LIME, stripe=(BLACK, 0.5, 1.0))),
+    B("handlebar", 12, -6, -6, 1, 1, 12, S(BLACK, BLACK)),
     B("nozzle", -16, 1, -2, 2, 2, 4, S(GRAY, GRAY, pattern="metal")),
-    # Low side sponsons at the waterline. They also cover the vanilla water mask, which
-    # would otherwise cut see-through holes in the water beside the hull.
-    B("sponson_left", -14, -1, 6, 28, 7, 2, S(TEAL, TEAL, stripe=(BLACK, 0.0, 0.15))),
-    B("sponson_right", -14, -1, -8, 28, 7, 2, S(TEAL, TEAL, stripe=(BLACK, 0.0, 0.15))),
+    # Side pods. Together with the deck they wall in vanilla's water mask (x -14..14,
+    # z -8..8, up to y -3); anything lower lets the mask cut see-through holes in the water.
+    B("sponson_left", -14, -3, 6, 28, 9, 2, S(TEAL, TEAL, stripe=(BLACK, 0.0, 0.12))),
+    B("sponson_right", -14, -3, -8, 28, 9, 2, S(TEAL, TEAL, stripe=(BLACK, 0.0, 0.12))),
 ]
 
 CARGO = [

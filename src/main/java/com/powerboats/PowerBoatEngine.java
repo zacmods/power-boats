@@ -15,11 +15,13 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.vehicle.boat.AbstractBoat;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 /**
@@ -370,6 +372,52 @@ public final class PowerBoatEngine {
 			return 300;
 		}
 		return 200;
+	}
+
+	/**
+	 * Where a rider ends up after getting out. Vanilla steps you onto land when there is some;
+	 * over open water it stands you on top of the boat, which on these long hulls leaves you in the
+	 * middle of the model on a bobbing box, and you then swim out through it pushing the boat. So
+	 * over water, put the rider in the water clear of the hull, on the side they are facing.
+	 */
+	public Vec3 dismountLocation(LivingEntity passenger, Vec3 vanilla) {
+		boolean onTopOfBoat = Math.abs(vanilla.x - this.boat.getX()) < 0.01 && Math.abs(vanilla.z - this.boat.getZ()) < 0.01;
+		if (!onTopOfBoat) {
+			return vanilla; // vanilla found land to step onto
+		}
+
+		float yaw = this.boat.getYRot() * DEG_TO_RAD;
+		double fx = -Mth.sin(yaw);
+		double fz = Mth.cos(yaw);
+		float look = passenger.getYRot() * DEG_TO_RAD;
+		double lookX = -Mth.sin(look);
+		double lookZ = Mth.cos(look);
+
+		// Side the rider faces first, then the other side, then off the stern, then off the bow.
+		double sideX = -fz;
+		double sideZ = fx;
+		if (sideX * lookX + sideZ * lookZ < 0.0) {
+			sideX = -sideX;
+			sideZ = -sideZ;
+		}
+		double sideDistance = this.boat.getBbWidth() / 2.0 + passenger.getBbWidth() / 2.0 + 0.4;
+		double endDistance = this.power.spec().sternOffset() + passenger.getBbWidth() / 2.0 + 0.4;
+		double[][] candidates = {
+				{sideX * sideDistance, sideZ * sideDistance},
+				{-sideX * sideDistance, -sideZ * sideDistance},
+				{-fx * endDistance, -fz * endDistance},
+				{fx * endDistance, fz * endDistance},
+		};
+
+		Level level = this.boat.level();
+		for (double[] offset : candidates) {
+			Vec3 target = new Vec3(this.boat.getX() + offset[0], this.boat.getY(), this.boat.getZ() + offset[1]);
+			AABB box = passenger.getType().getDimensions().makeBoundingBox(target);
+			if (level.noCollision(passenger, box)) {
+				return target;
+			}
+		}
+		return vanilla;
 	}
 
 	public boolean isOnWater() {
