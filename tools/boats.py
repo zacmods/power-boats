@@ -49,6 +49,9 @@ RUNABOUT = [
     B("bow3", 21, -4, -5, 3, 7, 10, S(TEAK, WHITE, stripe=(RED, 0.4, 0.62), top_pattern="planks")),
     B("bow4", 24, -4, -2, 2, 4, 4, S(TEAK, WHITE, top_pattern="planks")),
     B("wheel", 10, -7, -2, 1, 4, 4, S(BLACK, BLACK)),
+    # Low windshield: no taller than the wheel, so its top sits at the bottom edge of the
+    # driver's view when looking straight ahead (eyes are about 6 units above it, 9 behind).
+    B("windshield", 12, -7, -8, 1, 3, 16, S(STEEL, STEEL, GLASS, pattern="glass")),
     B("seat_front", -4, -6, -7, 2, 9, 14, S(CREAM, CREAM, pattern="cushion")),
     B("seat_rear", -14, -7, -7, 2, 10, 14, S(CREAM, CREAM, pattern="cushion")),
     B("motor", -24, -9, -3, 5, 9, 6, S(NAVY, NAVY, stripe=(WHITE, 0.3, 0.42), pattern="metal")),
