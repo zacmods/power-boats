@@ -99,7 +99,7 @@ public class PowerBoats implements ModInitializer {
 			return InteractionResult.PASS;
 		});
 
-		LOGGER.info("Powerboats loaded: runabout, hydroplane, jet ski and cargo motorboat.");
+		LOGGER.info("Powerboats loaded: runabout, hydroplane, water scooter and cargo motorboat.");
 	}
 
 	private record Registered<T extends AbstractBoat>(EntityType<T> type, BoatItem item) {

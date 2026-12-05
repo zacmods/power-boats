@@ -1,6 +1,6 @@
 # Powerboats (Fabric, Minecraft 26.3)
 
-Fuel-powered boats for Minecraft: a runabout speedboat, a racing hydroplane, a jet ski and a cargo motorboat.
+Fuel-powered boats for Minecraft: a runabout speedboat, a racing hydroplane, a water scooter and a cargo motorboat.
 By **ZacMods**. Published on CurseForge.
 
 ![The four powerboats](docs/lineup.png)

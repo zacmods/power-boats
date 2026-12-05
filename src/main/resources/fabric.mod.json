@@ -3,7 +3,7 @@
 	"id": "powerboats",
 	"version": "${version}",
 	"name": "Powerboats",
-	"description": "Fuel-powered boats for Minecraft: a runabout speedboat, a racing hydroplane, a jet ski and a cargo motorboat.",
+	"description": "Fuel-powered boats for Minecraft: a runabout speedboat, a racing hydroplane, a water scooter and a cargo motorboat.",
 	"authors": [
 		"ZacMods"
 	],

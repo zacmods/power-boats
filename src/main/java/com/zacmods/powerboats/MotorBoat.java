@@ -19,7 +19,7 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
 
-/** Runabout, hydroplane and jet ski: an open powerboat built on the vanilla boat. */
+/** Runabout, hydroplane and water scooter: an open powerboat built on the vanilla boat. */
 public class MotorBoat extends Boat implements PowerBoat {
 	private static final EntityDataAccessor<Integer> DATA_FUEL = SynchedEntityData.defineId(MotorBoat.class, EntityDataSerializers.INT);
 
