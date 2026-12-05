@@ -1,4 +1,4 @@
-package com.powerboats;
+package com.zacmods.powerboats;
 
 /** Shared by every motorised boat so the engine logic can work on both boat base classes. */
 public interface PowerBoat {

@@ -212,9 +212,9 @@ if __name__ == "__main__":
         previews[name] = render(boxes, uvs, tex)
         os.makedirs(f"{OUT}/build/previews", exist_ok=True)
         previews[name].save(f"{OUT}/build/previews/{name}.png")
-    jdir = f"{OUT}/src/client/java/com/powerboats/client"
+    jdir = f"{OUT}/src/client/java/com/zacmods/powerboats/client"
     os.makedirs(jdir, exist_ok=True)
-    header = """package com.powerboats.client;
+    header = """package com.zacmods.powerboats.client;
 
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.CubeListBuilder;

@@ -1,4 +1,4 @@
-package com.powerboats.client;
+package com.zacmods.powerboats.client;
 
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.CubeListBuilder;

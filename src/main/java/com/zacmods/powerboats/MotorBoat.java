@@ -1,8 +1,7 @@
-package com.powerboats;
+package com.zacmods.powerboats;
 
 import java.util.function.Supplier;
 
-import net.minecraft.core.NonNullList;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -12,33 +11,22 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.vehicle.boat.ChestBoat;
-import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraft.world.inventory.ChestMenu;
+import net.minecraft.world.entity.vehicle.boat.Boat;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
 
-/**
- * Cargo motorboat: a single-seat workboat with two chests at the stern that share one
- * 54-slot hold (sneak + right-click to open). Built on the vanilla chest boat.
- */
-public class CargoMotorBoat extends ChestBoat implements PowerBoat {
-	private static final EntityDataAccessor<Integer> DATA_FUEL = SynchedEntityData.defineId(CargoMotorBoat.class, EntityDataSerializers.INT);
-
-	/** Two chests' worth of slots (a vanilla chest boat has 27). */
-	public static final int HOLD_SIZE = 54;
+/** Runabout, hydroplane and jet ski: an open powerboat built on the vanilla boat. */
+public class MotorBoat extends Boat implements PowerBoat {
+	private static final EntityDataAccessor<Integer> DATA_FUEL = SynchedEntityData.defineId(MotorBoat.class, EntityDataSerializers.INT);
 
 	private final BoatSpec spec;
 	private final PowerBoatEngine engine;
-	private NonNullList<ItemStack> hold;
 
-	public CargoMotorBoat(EntityType<? extends ChestBoat> type, Level level, Supplier<Item> dropItem, BoatSpec spec) {
+	public MotorBoat(EntityType<? extends Boat> type, Level level, Supplier<Item> dropItem, BoatSpec spec) {
 		super(type, level, dropItem);
 		this.spec = spec;
 		this.engine = new PowerBoatEngine(this, this);
@@ -130,33 +118,5 @@ public class CargoMotorBoat extends ChestBoat implements PowerBoat {
 	protected void readAdditionalSaveData(ValueInput input) {
 		super.readAdditionalSaveData(input);
 		this.setFuel(input.getIntOr("PowerboatFuel", 0));
-	}
-
-	// ---- 54-slot hold: replaces the vanilla chest boat's 27-slot inventory ----
-
-	@Override
-	public int getContainerSize() {
-		return HOLD_SIZE;
-	}
-
-	@Override
-	public NonNullList<ItemStack> getItemStacks() {
-		if (this.hold == null) {
-			this.hold = NonNullList.withSize(HOLD_SIZE, ItemStack.EMPTY);
-		}
-		return this.hold;
-	}
-
-	@Override
-	public void clearItemStacks() {
-		this.hold = NonNullList.withSize(HOLD_SIZE, ItemStack.EMPTY);
-	}
-
-	@Override
-	public AbstractContainerMenu createMenu(int containerId, Inventory inventory, Player player) {
-		if (player.isSpectator()) {
-			return null;
-		}
-		return ChestMenu.sixRows(containerId, inventory, this);
 	}
 }

@@ -1,8 +1,8 @@
-package com.powerboats.client;
+package com.zacmods.powerboats.client;
 
 import com.mojang.blaze3d.platform.InputConstants;
-import com.powerboats.PowerBoat;
-import com.powerboats.PowerBoats;
+import com.zacmods.powerboats.PowerBoat;
+import com.zacmods.powerboats.PowerBoats;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;

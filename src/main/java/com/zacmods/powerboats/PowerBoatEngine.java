@@ -1,4 +1,4 @@
-package com.powerboats;
+package com.zacmods.powerboats;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;

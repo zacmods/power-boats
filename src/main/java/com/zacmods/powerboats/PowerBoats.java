@@ -1,4 +1,4 @@
-package com.powerboats;
+package com.zacmods.powerboats;
 
 import java.util.List;
 import java.util.function.Function;

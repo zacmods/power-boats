@@ -1,7 +1,7 @@
 # Powerboats (Fabric, Minecraft 26.3)
 
 Fuel-powered boats for Minecraft: a runabout speedboat, a racing hydroplane, a jet ski and a cargo motorboat.
-See [MODRINTH.md](MODRINTH.md) for the player-facing description (paste it into your Modrinth project page).
+By **ZacMods**. Published on CurseForge.
 
 ![The four powerboats](docs/lineup.png)
 
@@ -15,25 +15,27 @@ See [MODRINTH.md](MODRINTH.md) for the player-facing description (paste it into 
    Click **Commit changes**.
 3. Open the **Actions** tab. A run called **build** starts automatically and takes about 3–6 minutes.
 4. When it shows a green check, open the run and scroll to **Artifacts** → download **powerboats-jar**.
-   Unzip it: inside is `powerboats-1.1.2.jar`. That's the mod.
+   Unzip it: inside is `powerboats-1.0.0+26.3.jar`. That's the mod.
 
 If the Actions tab is empty, the `.github` folder didn't upload. Use **Add file → Create new file**, name it
 `.github/workflows/build.yml`, paste the contents of that file from this folder, and commit.
 
 If the build fails (red X), open the run, click the failed **build** step, and copy the error lines.
 
-## Uploading to Modrinth
+## Requirements
 
-On modrinth.com: **Create a project** → type **Mod** → upload the `.jar` as a version.
-Choose loader **Fabric**, game version **26.3**, and add **Fabric API** as a required dependency.
-Use `src/main/resources/assets/powerboats/icon.png` as the project icon and `docs/lineup.png` in the gallery.
+Minecraft 26.3, Fabric Loader 0.20.1 or newer, [Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api), Java 25. Install it on both the client and the server.
+
+## License
+
+MIT. See `LICENSE`.
 
 ## Project layout
 
-- `src/main/java/com/powerboats/`: boats, engine/fuel logic and registration
+- `src/main/java/com/zacmods/powerboats/`: boats, engine/fuel logic and registration
   - `PowerBoats.java`: the speed, handling and tank numbers for each boat are in the `*_SPEC` lines at the top
   - `PowerBoatEngine.java`: thrust, drift, turning, fuel, sound, wake and fuel gauge
-- `src/client/java/com/powerboats/client/`: rendering (`BoatModels.java` is generated)
+- `src/client/java/com/zacmods/powerboats/client/`: rendering (`BoatModels.java` is generated)
 - `src/main/resources/`: textures, sounds, recipes, language file
 - `tools/`: Python scripts that generate the boat models and textures
   (`python3 tools/gen.py && python3 tools/icons.py`; they need Pillow and numpy).

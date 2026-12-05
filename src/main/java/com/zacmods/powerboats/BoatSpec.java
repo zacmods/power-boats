@@ -1,4 +1,4 @@
-package com.powerboats;
+package com.zacmods.powerboats;
 
 /**
  * Handling and engine numbers for one kind of powerboat.
