@@ -8,8 +8,9 @@ import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 import net.fabricmc.fabric.api.event.player.UseItemCallback;
+import net.fabricmc.fabric.api.item.v1.ItemComponentTooltipProviderRegistry;
 import net.minecraft.core.Registry;
-import net.minecraft.core.dispenser.BoatDispenseItemBehavior;
+import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -20,7 +21,6 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.vehicle.boat.AbstractBoat;
-import net.minecraft.world.item.BoatItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
@@ -41,16 +41,18 @@ public class PowerBoats implements ModInitializer {
 	public static final BoatSpec CARGO_SPEC = new BoatSpec(1, 0.65, 0.40, -0.20F, 0.40, 24000, 0.7F, 0.75F, 1.7);
 
 	public static SoundEvent ENGINE_SOUND;
+	/** Fuel kept on a powerboat item after its boat was broken. */
+	public static DataComponentType<StoredFuel> STORED_FUEL;
 
 	public static EntityType<MotorBoat> RUNABOUT;
 	public static EntityType<MotorBoat> HYDROPLANE;
 	public static EntityType<MotorBoat> JET_SKI;
 	public static EntityType<CargoMotorBoat> CARGO_MOTORBOAT;
 
-	public static BoatItem RUNABOUT_ITEM;
-	public static BoatItem HYDROPLANE_ITEM;
-	public static BoatItem JET_SKI_ITEM;
-	public static BoatItem CARGO_MOTORBOAT_ITEM;
+	public static PowerBoatItem RUNABOUT_ITEM;
+	public static PowerBoatItem HYDROPLANE_ITEM;
+	public static PowerBoatItem JET_SKI_ITEM;
+	public static PowerBoatItem CARGO_MOTORBOAT_ITEM;
 
 	public static Identifier id(String path) {
 		return Identifier.fromNamespaceAndPath(MOD_ID, path);
@@ -60,6 +62,10 @@ public class PowerBoats implements ModInitializer {
 	public void onInitialize() {
 		Identifier engineId = id("engine");
 		ENGINE_SOUND = Registry.register(BuiltInRegistries.SOUND_EVENT, engineId, SoundEvent.createVariableRangeEvent(engineId));
+
+		STORED_FUEL = Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, id("stored_fuel"),
+				DataComponentType.<StoredFuel>builder().persistent(StoredFuel.CODEC).networkSynchronized(StoredFuel.STREAM_CODEC).build());
+		ItemComponentTooltipProviderRegistry.addLast(STORED_FUEL);
 
 		Registered<MotorBoat> runabout = registerBoat("runabout", item -> (type, level) -> new MotorBoat(type, level, item, RUNABOUT_SPEC));
 		RUNABOUT = runabout.type();
@@ -102,7 +108,7 @@ public class PowerBoats implements ModInitializer {
 		LOGGER.info("Powerboats loaded: runabout, hydroplane, water scooter and cargo motorboat.");
 	}
 
-	private record Registered<T extends AbstractBoat>(EntityType<T> type, BoatItem item) {
+	private record Registered<T extends AbstractBoat>(EntityType<T> type, PowerBoatItem item) {
 	}
 
 	private static <T extends AbstractBoat> Registered<T> registerBoat(String name, Function<Supplier<Item>, EntityType.EntityFactory<T>> factory) {
@@ -119,10 +125,10 @@ public class PowerBoats implements ModInitializer {
 						.eyeHeight(0.5625F)
 						.clientTrackingRange(10)
 						.build(typeKey));
-		BoatItem item = Registry.register(BuiltInRegistries.ITEM, itemKey,
-				new BoatItem(type, new Item.Properties().stacksTo(1).setId(itemKey)));
+		PowerBoatItem item = Registry.register(BuiltInRegistries.ITEM, itemKey,
+				new PowerBoatItem(type, new Item.Properties().stacksTo(1).setId(itemKey)));
 		dropItem.item = item;
-		DispenserBlock.registerBehavior(item, new BoatDispenseItemBehavior(type));
+		DispenserBlock.registerBehavior(item, item.dispenseBehavior());
 		return new Registered<>(type, item);
 	}
 

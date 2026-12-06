@@ -15,5 +15,6 @@
 	"subtitles.powerboats.engine": "Boat engine runs",
 	"hud.powerboats.speed": "%s blocks/s",
 	"hud.powerboats.cruise": "CRUISE %s",
-	"key.powerboats.cruise": "Powerboat Cruise Control"
+	"key.powerboats.cruise": "Powerboat Cruise Control",
+	"tooltip.powerboats.fuel": "Fuel: %s%%"
 }
