@@ -1,33 +1,42 @@
-"""Checks each boat against vanilla's water mask: an invisible box (x -14..14, y -3..0,
-z -8..8, model units) drawn with every boat that hides water seen through it.
+"""Checks each boat's water mask (tools/boats.py MASKS) against its hull.
 
-Two rules keep it from cutting see-through holes in the water:
- 1. floor: every spot under the mask has something solid reaching down to the waterline (y 0)
- 2. rim:   the mask's outline is walled from its top (y -3) to the waterline all the way round,
-           so no line of sight can pass through the mask and out past the hull
+The mask is drawn depth-only, so it hides any water seen through it. To work it must:
+ 1. sit entirely inside the hull: every point of the mask is inside some hull box, or in the
+    open cockpit above the floor and below the rim, so it never sticks out into open water
+ 2. be walled in: the mask's outline is enclosed by hull boxes that reach at least as high as
+    the mask's top, so no line of sight can pass through the mask and out past the hull
+ 3. reach the floor: below every point of the mask there is solid hull, so the view through
+    it ends on the boat, not the sea floor
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from boats import BOATS
+from boats import BOATS, MASKS
 
-def floor_ok(boxes, x, z):
-    return any(b["pos"][0] <= x < b["pos"][0] + b["size"][0] and b["pos"][2] <= z < b["pos"][2] + b["size"][2]
-               and b["pos"][1] + b["size"][1] >= 0 for b in boxes)
-
-def rim_ok(boxes, x, z):
-    # (x, z) is a point on the mask's outline; it must lie inside (or on the face of) a wall
-    # that spans the whole mask height
-    return any(b["pos"][0] <= x <= b["pos"][0] + b["size"][0] and b["pos"][2] <= z <= b["pos"][2] + b["size"][2]
-               and b["pos"][1] <= -3 and b["pos"][1] + b["size"][1] >= 0 for b in boxes)
+def inside(b, x, y, z, inclusive=False):
+    (bx, by, bz), (w, h, d) = b["pos"], b["size"]
+    if inclusive:
+        return bx <= x <= bx + w and by <= y <= by + h and bz <= z <= bz + d
+    return bx <= x < bx + w and by <= y < by + h and bz <= z < bz + d
 
 ok = True
 for name, boxes in BOATS.items():
-    holes = [(x, z) for x in range(-14, 14) for z in range(-8, 8) if not floor_ok(boxes, x + 0.5, z + 0.5)]
-    rim = [(x + 0.5, z) for x in range(-14, 14) for z in (-8, 8)] + [(x, z + 0.5) for x in (-14, 14) for z in range(-8, 8)]
-    gaps = [p for p in rim if not rim_ok(boxes, *p)]
-    print(f"{name}: {len(holes)} floor holes, {len(gaps)} rim gaps")
-    if holes or gaps:
-        ok = False
-        if gaps:
-            print("   rim gaps at:", sorted(set((round(x), round(z)) for x, z in gaps))[:12], "...")
+    problems = []
+    for (mx, my, mz), (mw, mh, md) in MASKS[name]:
+        top, bottom = my, my + mh
+        # 3. floor: something solid directly below each column of the mask
+        for x in range(mx, mx + mw):
+            for z in range(mz, mz + md):
+                px, pz = x + 0.5, z + 0.5
+                if not any(inside(b, px, bottom - 0.5, pz) or (inside(b, px, bottom + 0.5, pz)) for b in boxes):
+                    problems.append(f"no floor under ({x},{z})")
+        # 2. rim: walk the outline just outside the mask; there must be a wall up to the mask top
+        outline = [(x + 0.5, mz - 0.5) for x in range(mx, mx + mw)] + [(x + 0.5, mz + md + 0.5) for x in range(mx, mx + mw)] \
+                + [(mx - 0.5, z + 0.5) for z in range(mz, mz + md)] + [(mx + mw + 0.5, z + 0.5) for z in range(mz, mz + md)]
+        for px, pz in outline:
+            if not any(inside(b, px, top + 0.5, pz) for b in boxes):
+                problems.append(f"rim open at ({px:.1f},{pz:.1f}) at height {top}")
+    print(f"{name}: {'OK' if not problems else str(len(problems)) + ' problems'}")
+    for p in problems[:8]:
+        print("   ", p)
+    ok &= not problems
 sys.exit(0 if ok else 1)

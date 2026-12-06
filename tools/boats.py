@@ -117,3 +117,20 @@ BOATS = {
     "jet_ski": JET_SKI,
     "cargo_motorboat": CARGO,
 }
+
+# ---- water masks ------------------------------------------------------------
+# Invisible boxes drawn with each boat that stop water rendering inside its open
+# cockpit. Each mask fills the cockpit from the floor up to the lowest point of the
+# rim around it, and reaches 1 px into the surrounding walls so no seam shows. It
+# must never stick out past the hull, or it would hide the water outside the boat
+# (tools/check_mask.py checks both).
+MASKS = {
+    # cockpit x -14..11, z -8..8; floor top y 3; rim (walls, stern deck) top y -3
+    "runabout": [((-15, -3, -9), (27, 6, 18))],
+    # cockpit between the sponsons x -5..10, z -5..5; floor top y 2; rim top y -3
+    "hydroplane": [((-6, -3, -6), (17, 5, 12))],
+    # footwell x -10..10, z -3..3; floor top y 2; rim top y -3
+    "jet_ski": [((-11, -3, -4), (22, 5, 8))],
+    # cockpit x -6..12, z -8..8; floor top y 3; rim (side decks, stern deck) top y -4
+    "cargo_motorboat": [((-7, -4, -9), (20, 7, 18))],
+}

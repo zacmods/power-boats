@@ -10,7 +10,6 @@ import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.model.geom.ModelLayerLocation;
-import net.minecraft.client.renderer.entity.BoatRenderer;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.vehicle.boat.AbstractBoat;
 
@@ -29,19 +28,19 @@ public class PowerBoatsClient implements ClientModInitializer {
 			}
 		});
 
-		register(PowerBoats.RUNABOUT, "runabout", BoatModels::runabout);
-		register(PowerBoats.HYDROPLANE, "hydroplane", BoatModels::hydroplane);
-		register(PowerBoats.JET_SKI, "jet_ski", BoatModels::jetSki);
-		register(PowerBoats.CARGO_MOTORBOAT, "cargo_motorboat", BoatModels::cargoMotorboat);
+		register(PowerBoats.RUNABOUT, "runabout", BoatModels::runabout, BoatModels::runaboutWaterMask);
+		register(PowerBoats.HYDROPLANE, "hydroplane", BoatModels::hydroplane, BoatModels::hydroplaneWaterMask);
+		register(PowerBoats.JET_SKI, "jet_ski", BoatModels::jetSki, BoatModels::jetSkiWaterMask);
+		register(PowerBoats.CARGO_MOTORBOAT, "cargo_motorboat", BoatModels::cargoMotorboat, BoatModels::cargoMotorboatWaterMask);
 	}
 
-	/**
-	 * Uses the vanilla boat renderer with a custom model. The renderer picks the texture from the
-	 * layer id: powerboats:boat/NAME -> assets/powerboats/textures/entity/boat/NAME.png
-	 */
-	private static void register(EntityType<? extends AbstractBoat> type, String name, ModelLayerRegistry.TexturedLayerDefinitionProvider model) {
-		ModelLayerLocation layer = new ModelLayerLocation(PowerBoats.id("boat/" + name), "main");
-		ModelLayerRegistry.registerModelLayer(layer, model);
-		EntityRendererRegistry.register(type, context -> new BoatRenderer(context, layer));
+	/** Registers a boat's model, its own water mask, and the renderer that draws both. */
+	private static void register(EntityType<? extends AbstractBoat> type, String name,
+			ModelLayerRegistry.TexturedLayerDefinitionProvider model, ModelLayerRegistry.TexturedLayerDefinitionProvider mask) {
+		ModelLayerLocation modelLayer = new ModelLayerLocation(PowerBoats.id("boat/" + name), "main");
+		ModelLayerLocation maskLayer = new ModelLayerLocation(PowerBoats.id("boat/" + name), "water_mask");
+		ModelLayerRegistry.registerModelLayer(modelLayer, model);
+		ModelLayerRegistry.registerModelLayer(maskLayer, mask);
+		EntityRendererRegistry.register(type, context -> new PowerBoatRenderer(context, modelLayer, maskLayer));
 	}
 }
