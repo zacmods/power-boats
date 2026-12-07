@@ -1,5 +1,6 @@
 # Builds the mod every time you upload/push changes.
-# The finished .jar appears on the run's page under "Artifacts" as "powerboats-jar".
+# The finished .jar appears on the run's page under "Artifacts" as "powerboats-jar",
+# and the Bedrock add-on as "powerboats-mcaddon".
 name: build
 on: [push, pull_request, workflow_dispatch]
 
@@ -25,3 +26,18 @@ jobs:
           path: |
             build/libs/*.jar
             !build/libs/*-sources.jar
+      - name: setup python (bedrock add-on)
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: install model generator requirements
+        run: pip install numpy pillow
+      - name: test bedrock add-on
+        run: node bedrock/tests/test.mjs
+      - name: build bedrock add-on
+        run: python3 bedrock/build_packs.py . build/bedrock
+      - name: upload the bedrock add-on
+        uses: actions/upload-artifact@v7
+        with:
+          name: powerboats-mcaddon
+          path: build/bedrock/Powerboats.mcaddon

@@ -22,6 +22,19 @@ If the Actions tab is empty, the `.github` folder didn't upload. Use **Add file 
 
 If the build fails (red X), open the run, click the failed **build** step, and copy the error lines.
 
+## Bedrock Edition
+
+The `bedrock/` folder makes the Bedrock add-on (`Powerboats.mcaddon`, Bedrock 26.60+, no experiments). GitHub tests and builds it on every push: download **powerboats-mcaddon** from the run's *Artifacts*. To build it yourself: `python3 bedrock/build_packs.py . build/bedrock` (needs Pillow and numpy, like `tools/`). Store text: `bedrock/CURSEFORGE.md`.
+
+| Path | What it is |
+|---|---|
+| `bedrock/scripts/engine.js` | The handling, cruise control and fuel, ported from `PowerBoatEngine.java` and the specs in `PowerBoats.java` |
+| `bedrock/scripts/main.js` | Driving the boats in the world: floating, input, placing, refuelling, breaking, sound, wake, gauge |
+| `bedrock/build_packs.py` | Builds both packs from this project: models from `tools/boats.py`, textures, icons, recipes, names and the engine sound from `src/main/resources` |
+| `bedrock/tests/` | 18 checks: top speeds and handling against the Java numbers, models box-for-box against `BoatModels.java`, and the script against a mock of the game |
+
+Change a boat's numbers in both `PowerBoats.java` and the `SPECS` table in `engine.js`. Models, textures and recipes follow the Java project on their own.
+
 ## Requirements
 
 Minecraft 26.3, Fabric Loader 0.20.1 or newer, [Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api), Java 25. Install it on both the client and the server.
