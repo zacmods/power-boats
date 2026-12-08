@@ -76,7 +76,7 @@ public class CargoMotorBoat extends ChestBoat implements PowerBoat {
 
 	@Override
 	public void setFuel(int fuel) {
-		this.entityData.set(DATA_FUEL, Mth.clamp(fuel, 0, this.spec.tankSize()));
+		this.entityData.set(DATA_FUEL, Math.clamp(fuel, 0, this.spec.tankSize()));
 	}
 
 	@Override

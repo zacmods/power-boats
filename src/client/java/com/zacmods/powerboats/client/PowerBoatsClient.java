@@ -6,7 +6,8 @@ import com.zacmods.powerboats.PowerBoats;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
-import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
+import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.model.geom.ModelLayerLocation;
@@ -41,6 +42,6 @@ public class PowerBoatsClient implements ClientModInitializer {
 		ModelLayerLocation maskLayer = new ModelLayerLocation(PowerBoats.id("boat/" + name), "water_mask");
 		ModelLayerRegistry.registerModelLayer(modelLayer, model);
 		ModelLayerRegistry.registerModelLayer(maskLayer, mask);
-		EntityRendererRegistry.register(type, context -> new PowerBoatRenderer(context, modelLayer, maskLayer));
+		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, type, context -> new PowerBoatRenderer(context, modelLayer, maskLayer));
 	}
 }
