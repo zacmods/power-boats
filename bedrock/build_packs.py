@@ -26,7 +26,7 @@ ASSETS = f"{RES}/assets/{NS}"
 BP = f"{OUT}/Powerboats BP"
 RP = f"{OUT}/Powerboats RP"
 
-VERSION = [1, 0, 1]  # bump on every build sent out for testing, or Minecraft may keep the old copy
+VERSION = [1, 0, 2]  # bump on every build sent out for testing, or Minecraft may keep the old copy
 MIN_ENGINE = [1, 26, 60]
 # Keep these UUIDs the same in every release, or worlds lose the packs.
 BP_UUID = "5130bb8f-7e8e-4cd0-832c-e4d441e829ee"
@@ -37,7 +37,9 @@ RP_DATA_UUID = "0b368b5c-5163-4ff0-96b9-435261ab6ef1"
 SERVER_API = "2.11.0"
 
 TYPES = ["runabout", "hydroplane", "jet_ski", "cargo_motorboat"]
-CARGO_SLOTS = 54  # same as Java (a double chest)
+CARGO_SLOTS = 27  # Bedrock's boat-chest screen shows at most 27 (Java has 54), so the recipe takes one chest
+# Bedrock-only recipe changes: the cargo boat holds one chest's worth, so it costs one chest (plank in the other's place).
+PATTERN_OVERRIDES = {"cargo_motorboat": ["PCP", "IFI", "PBP"]}
 # Where riders sit (blocks): x across, y up from the hull bottom, z forward. The driver is the first seat.
 SEATS = {
     # In front of each seat back, on the cockpit floor (3-4 pixels up); the jet ski rider is on the saddle.
@@ -158,7 +160,7 @@ for t in TYPES:
         "minecraft:recipe_shaped": {
             "description": {"identifier": f"{NS}:{t}"},
             "tags": ["crafting_table"],
-            "pattern": java["pattern"],
+            "pattern": PATTERN_OVERRIDES.get(t, java["pattern"]),
             "key": key,
             "unlock": [{"item": "minecraft:furnace"}, {"item": "minecraft:iron_ingot"}],
             "result": {"item": f"{NS}:{t}"},

@@ -126,7 +126,10 @@ await test("the packs build, and every model, texture, item, recipe and name lin
     assert.equal(json(join(BP, `recipes/${t}.json`))["minecraft:recipe_shaped"].result.item, `powerboats:${t}`);
   }
   const hold = json(join(BP, "entities/cargo_motorboat.json"))["minecraft:entity"].components["minecraft:inventory"];
-  assert.equal(hold.inventory_size, 54);
+  assert.equal(hold.inventory_size, 27, "Bedrock's boat-chest screen shows 27");
+  const cargo = json(join(BP, "recipes/cargo_motorboat.json"))["minecraft:recipe_shaped"];
+  assert.deepEqual(cargo.pattern, ["PCP", "IFI", "PBP"], "one chest for one chest's worth");
+  assert.deepEqual(cargo.key.C, { item: "minecraft:chest" });
   assert.ok(existsSync(join(RP, "sounds/powerboats/engine.ogg")));
 });
 
@@ -261,14 +264,14 @@ await test("three punches break it into its item, which keeps the fuel", () => {
   assert.equal(mock.boats()[0].getDynamicProperty("powerboats:fuel"), fuel);
 });
 
-await test("breaking the cargo boat drops everything in its 54-slot hold", () => {
+await test("breaking the cargo boat drops everything in its 27-slot hold", () => {
   mock.step(10); // (one boat per click: let the last test's placement pass)
   zac.inventory.setItem(0, new mock.ItemStack("powerboats:cargo_motorboat"));
   mock.world.beforeEvents.itemUse.fire({ source: zac, itemStack: zac.inventory.getItem(0), cancel: false });
   mock.step(1);
   const cargo = mock.boats().find((b) => b.typeId === "powerboats:cargo_motorboat");
   cargo.hold.setItem(0, new mock.ItemStack("minecraft:diamond", 5));
-  cargo.hold.setItem(53, new mock.ItemStack("minecraft:wheat", 64));
+  cargo.hold.setItem(26, new mock.ItemStack("minecraft:wheat", 64));
   zac.mode = mock.GameMode.Creative;
   const before = mock.dropped.length;
   mock.world.afterEvents.entityHurt.fire({ hurtEntity: cargo, damageSource: { damagingEntity: zac } });

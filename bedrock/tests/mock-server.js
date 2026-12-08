@@ -46,7 +46,7 @@ export class Boat {
     this.typeId = typeId; this.id = `boat${entities.length}`; this.isValid = true; this.families = ["powerboat"];
     this.location = { ...location }; this.rotation = { x: 0, y: 0 }; this.velocity = { x: 0, y: 0, z: 0 };
     this.props = new Map(); this.riders = []; this.dimension = dimension;
-    this.hold = typeId.endsWith("cargo_motorboat") ? new Container(54) : undefined;
+    this.hold = typeId.endsWith("cargo_motorboat") ? new Container(27) : undefined;
   }
   getComponent(id) {
     if (id === "minecraft:rideable") return { getRiders: () => this.riders };

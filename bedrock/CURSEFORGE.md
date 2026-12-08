@@ -1,6 +1,6 @@
 # Powerboats (Bedrock)
 
-Fuel-powered boats with real engines: a family speedboat, a racing hydroplane, a nimble water scooter and a cargo motorboat with a full double-chest hold. Fill the tank, open the throttle and set cruise control for the long trip home.
+Fuel-powered boats with real engines: a family speedboat, a racing hydroplane, a nimble water scooter and a cargo motorboat with a chest-sized hold. Fill the tank, open the throttle and set cruise control for the long trip home.
 
 The Bedrock version of the Powerboats mod for Java Edition, with the same boats, speeds, handling and fuel.
 
@@ -11,7 +11,7 @@ The Bedrock version of the Powerboats mod for Java Edition, with the same boats,
 | **Runabout Speedboat** | 20 blocks/s | 2 | about 13 minutes | The all-rounder |
 | **Racing Hydroplane** | 29 blocks/s | 1 | about 6½ minutes | Fastest by far, wide turns, slides in corners |
 | **Water Scooter** | 18 blocks/s | 1 | about 10 minutes | Turns on a dime and grips the water |
-| **Cargo Motorboat** | 13 blocks/s | 1 | about 28 minutes | Slow and steady, with a **54-slot hold** |
+| **Cargo Motorboat** | 13 blocks/s | 1 | about 28 minutes | Slow and steady, with a **27-slot hold** |
 
 A vanilla boat does about 8 blocks/s.
 
@@ -40,14 +40,14 @@ The engine burns more the faster you go and nothing while you're stopped. Breaki
 
 ## The cargo hold
 
-The Cargo Motorboat carries 54 slots, as much as a double chest. Crouch and use the boat to open the hold. Breaking the boat drops everything in it.
+The Cargo Motorboat carries 27 slots, as much as a chest. Crouch and use the boat to open the hold. Breaking the boat drops everything in it.
 
 ## Recipes (crafting table)
 
 - **Runabout Speedboat**: glass pane (top middle); iron ingot, furnace, iron ingot; planks, any boat, planks.
 - **Racing Hydroplane**: iron ingot, glass pane, iron ingot; blaze rod, Runabout Speedboat, blaze rod; three iron ingots.
 - **Water Scooter**: lever (top middle); copper ingot, furnace, copper ingot; three copper ingots.
-- **Cargo Motorboat**: chest, planks, chest; iron ingot, furnace, iron ingot; planks, any boat, planks.
+- **Cargo Motorboat**: planks, chest, planks; iron ingot, furnace, iron ingot; planks, any boat, planks.
 
 ## Placing and breaking
 
@@ -60,6 +60,7 @@ Minecraft Bedrock 1.26.60 or newer. No experimental toggles needed. Install the 
 ## Differences from the Java version
 
 - Cruise control is on **Jump** (Java uses its own key).
+- The Cargo Motorboat holds 27 slots instead of 54 (Bedrock's boat-chest screen can't show more), and its recipe takes one chest instead of two.
 - Each boat is driven by a script rather than the vanilla boat, so it sits a little higher on the water.
 
 By ZacMods. MIT license.
