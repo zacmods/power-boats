@@ -26,7 +26,7 @@ ASSETS = f"{RES}/assets/{NS}"
 BP = f"{OUT}/Powerboats BP"
 RP = f"{OUT}/Powerboats RP"
 
-VERSION = [1, 0, 0]
+VERSION = [1, 0, 1]  # bump on every build sent out for testing, or Minecraft may keep the old copy
 MIN_ENGINE = [1, 26, 60]
 # Keep these UUIDs the same in every release, or worlds lose the packs.
 BP_UUID = "5130bb8f-7e8e-4cd0-832c-e4d441e829ee"
