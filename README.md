@@ -1,4 +1,4 @@
-# Powerboats (Fabric, Minecraft 26.3)
+# Powerboats (Fabric, Minecraft 26.4)
 
 Fuel-powered boats for Minecraft: a runabout speedboat, a racing hydroplane, a water scooter and a cargo motorboat.
 By **ZacMods**. Published on CurseForge.
@@ -15,7 +15,7 @@ By **ZacMods**. Published on CurseForge.
    Click **Commit changes**.
 3. Open the **Actions** tab. A run called **build** starts automatically and takes about 3–6 minutes.
 4. When it shows a green check, open the run and scroll to **Artifacts** → download **powerboats-jar**.
-   Unzip it: inside is `powerboats-1.0.2+26.3.jar`. That's the mod.
+   Unzip it: inside is `powerboats-1.0.2+26.4.jar`. That's the mod.
 
 If the Actions tab is empty, the `.github` folder didn't upload. Use **Add file → Create new file**, name it
 `.github/workflows/build.yml`, paste the contents of that file from this folder, and commit.
@@ -24,7 +24,7 @@ If the build fails (red X), open the run, click the failed **build** step, and c
 
 ## Requirements
 
-Minecraft 26.3, Fabric Loader 0.20.1 or newer, [Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api), Java 25. Install it on both the client and the server.
+Minecraft 26.4, Fabric Loader 0.20.1 or newer, [Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api), Java 25. Install it on both the client and the server.
 
 ## License
 
