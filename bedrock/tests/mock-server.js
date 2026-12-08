@@ -112,6 +112,7 @@ export const world = {
 const queue = [];
 const intervals = [];
 export const system = {
+  currentTick: 0,
   run: (fn) => queue.push(fn),
   runInterval: (fn) => intervals.push(fn),
 };
@@ -119,6 +120,7 @@ export const system = {
 /** One game tick: queued jobs, the script's interval, then the game moves every boat. */
 export function step(n = 1) {
   for (let i = 0; i < n; i++) {
+    system.currentTick++;
     while (queue.length) queue.shift()();
     intervals.forEach((fn) => fn());
     for (const e of entities) if (e.isValid) e.move();

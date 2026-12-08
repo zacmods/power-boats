@@ -387,7 +387,14 @@ function isBoatItem(stack) {
   return !!stack && stack.typeId.startsWith(`${NS}:`) && TYPES.includes(stack.typeId.slice(NS.length + 1));
 }
 
+/** When each player last placed a boat: one click can reach us twice (as using the item and as using it on a
+ * block), and in creative the item isn't used up, so without this one click could place two boats. */
+const lastPlaced = new Map();
+
 function place(player, at) {
+  const last = lastPlaced.get(player.id);
+  if (last !== undefined && system.currentTick - last < 5) return;
+  lastPlaced.set(player.id, system.currentTick);
   const inventory = player.getComponent("minecraft:inventory")?.container;
   const slot = player.selectedSlotIndex;
   const stack = inventory?.getItem(slot);

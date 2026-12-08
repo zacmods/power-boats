@@ -262,6 +262,7 @@ await test("three punches break it into its item, which keeps the fuel", () => {
 });
 
 await test("breaking the cargo boat drops everything in its 54-slot hold", () => {
+  mock.step(10); // (one boat per click: let the last test's placement pass)
   zac.inventory.setItem(0, new mock.ItemStack("powerboats:cargo_motorboat"));
   mock.world.beforeEvents.itemUse.fire({ source: zac, itemStack: zac.inventory.getItem(0), cancel: false });
   mock.step(1);
@@ -274,6 +275,25 @@ await test("breaking the cargo boat drops everything in its 54-slot hold", () =>
   assert.equal(cargo.isValid, false, "one hit in creative");
   const drops = mock.dropped.slice(before).map((s) => s.typeId);
   assert.deepEqual(drops, ["minecraft:diamond", "minecraft:wheat"], "creative: contents drop, the boat item doesn't");
+});
+
+await test("in creative, one click places one boat (the game reports it as two uses)", () => {
+  zac.mode = mock.GameMode.Creative;
+  mock.step(10);
+  const before = mock.boats().length;
+  const stack = new mock.ItemStack("powerboats:jet_ski");
+  zac.inventory.setItem(0, stack);
+  zac.selectedSlotIndex = 0;
+  mock.world.beforeEvents.itemUse.fire({ source: zac, itemStack: stack, cancel: false });
+  mock.world.beforeEvents.playerInteractWithBlock.fire({ player: zac, itemStack: stack, block: { x: 0, y: 62, z: 3 }, isFirstEvent: true, cancel: false });
+  mock.step(2);
+  assert.equal(mock.boats().length, before + 1);
+  assert.equal(zac.inventory.getItem(0)?.typeId, "powerboats:jet_ski", "creative keeps the item");
+  mock.step(10);
+  mock.world.beforeEvents.itemUse.fire({ source: zac, itemStack: stack, cancel: false });
+  mock.step(2);
+  assert.equal(mock.boats().length, before + 2, "a second click later places a second one");
+  zac.mode = mock.GameMode.Survival;
 });
 
 rmSync(out, { recursive: true, force: true });
