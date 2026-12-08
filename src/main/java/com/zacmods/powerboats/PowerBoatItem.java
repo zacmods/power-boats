@@ -1,15 +1,11 @@
 package com.zacmods.powerboats;
 
-import net.minecraft.core.dispenser.BlockSource;
-import net.minecraft.core.dispenser.BoatDispenseItemBehavior;
-import net.minecraft.core.dispenser.DispenseItemBehavior;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.vehicle.boat.AbstractBoat;
 import net.minecraft.world.item.BoatItem;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -22,8 +18,13 @@ public class PowerBoatItem extends BoatItem {
 	private final EntityType<? extends AbstractBoat> boatType;
 
 	public PowerBoatItem(EntityType<? extends AbstractBoat> boatType, Properties properties) {
-		super(boatType, properties);
+		// Since 26.4 the item's entity_data component picks the boat, and dispensing is data-driven.
+		super(properties.spawns(boatType).dispensed(PowerBoatDispenseBehavior.KEY));
 		this.boatType = boatType;
+	}
+
+	public EntityType<? extends AbstractBoat> boatType() {
+		return this.boatType;
 	}
 
 	@Override
@@ -36,24 +37,11 @@ public class PowerBoatItem extends BoatItem {
 		return result;
 	}
 
-	/** Dispensers place powerboats like boats, and also hand over the stored fuel. */
-	public DispenseItemBehavior dispenseBehavior() {
-		BoatDispenseItemBehavior vanilla = new BoatDispenseItemBehavior(this.boatType);
-		return (BlockSource source, ItemStack stack) -> {
-			StoredFuel stored = stack.get(PowerBoats.STORED_FUEL);
-			ItemStack result = vanilla.dispense(source, stack);
-			if (stored != null) {
-				giveFuelToNewBoat(source.level(), AABB.ofSize(Vec3.atCenterOf(source.pos()), 6.0, 6.0, 6.0), this.boatType, stored.fuel());
-			}
-			return result;
-		};
-	}
-
 	/**
 	 * A boat placed this tick hasn't ticked yet (tickCount 0); that's the one that came from
 	 * this item. Give it the stored fuel instead of a new boat's starter fuel.
 	 */
-	private static void giveFuelToNewBoat(Level level, AABB area, EntityType<?> type, int fuel) {
+	static void giveFuelToNewBoat(Level level, AABB area, EntityType<?> type, int fuel) {
 		AbstractBoat newest = null;
 		double best = Double.MAX_VALUE;
 		Vec3 centre = area.getCenter();

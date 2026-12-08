@@ -26,7 +26,6 @@ import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.block.DispenserBlock;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -66,6 +65,7 @@ public class PowerBoats implements ModInitializer {
 		STORED_FUEL = Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, id("stored_fuel"),
 				DataComponentType.<StoredFuel>builder().persistent(StoredFuel.CODEC).networkSynchronized(StoredFuel.STREAM_CODEC).build());
 		ItemComponentTooltipProviderRegistry.addLast(STORED_FUEL);
+		PowerBoatDispenseBehavior.register();
 
 		Registered<MotorBoat> runabout = registerBoat("runabout", item -> (type, level) -> new MotorBoat(type, level, item, RUNABOUT_SPEC));
 		RUNABOUT = runabout.type();
@@ -128,7 +128,6 @@ public class PowerBoats implements ModInitializer {
 		PowerBoatItem item = Registry.register(BuiltInRegistries.ITEM, itemKey,
 				new PowerBoatItem(type, new Item.Properties().stacksTo(1).setId(itemKey)));
 		dropItem.item = item;
-		DispenserBlock.registerBehavior(item, item.dispenseBehavior());
 		return new Registered<>(type, item);
 	}
 

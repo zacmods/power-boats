@@ -134,7 +134,7 @@ public final class PowerBoatEngine {
 			// correction towards it, never more than full throttle.
 			double hold = this.cruiseTarget * (1.0 / 0.9 - 1.0);
 			double push = hold + 0.5 * (this.cruiseTarget - forward);
-			forward += Mth.clamp(push, 0.0, spec.thrust() + ROWING_THRUST);
+			forward += Math.clamp(push, 0.0, spec.thrust() + ROWING_THRUST);
 		} else if (this.inputUp && !this.inputDown) {
 			forward += spec.thrust();
 		} else if (this.inputDown && !this.inputUp) {
@@ -205,7 +205,7 @@ public final class PowerBoatEngine {
 		this.lastZ = z;
 
 		BoatSpec spec = this.power.spec();
-		float ratio = (float) Mth.clamp(this.speed / spec.topSpeed(), 0.0, 1.0);
+		float ratio = (float) Math.clamp(this.speed / spec.topSpeed(), 0.0, 1.0);
 		boolean driven = this.boat.getControllingPassenger() instanceof Player;
 		Level level = this.boat.level();
 
@@ -285,7 +285,7 @@ public final class PowerBoatEngine {
 		if (fuel <= 0) {
 			return Component.translatable("hud.powerboats.out_of_fuel").withStyle(ChatFormatting.RED);
 		}
-		int bars = Mth.clamp(Mth.ceil(10.0 * fuel / spec.tankSize()), 1, 10);
+		int bars = Math.clamp(Mth.ceil(10.0 * fuel / spec.tankSize()), 1, 10);
 		ChatFormatting color = bars <= 2 ? ChatFormatting.RED : bars <= 5 ? ChatFormatting.YELLOW : ChatFormatting.GREEN;
 		MutableComponent text = Component.translatable("hud.powerboats.fuel").withStyle(ChatFormatting.GRAY);
 		text.append(Component.literal(" "));
