@@ -36,6 +36,11 @@ public final class PowerBoatDispenseBehavior implements DispenseBehavior {
 	}
 
 	@Override
+	public MapCodec<? extends DispenseBehavior> codec() {
+		return CODEC;
+	}
+
+	@Override
 	public DispenseResult execute(BlockSource source, ItemStack stack) {
 		StoredFuel stored = stack.get(PowerBoats.STORED_FUEL);
 		PowerBoatItem item = stack.getItem() instanceof PowerBoatItem powerBoatItem ? powerBoatItem : null;
